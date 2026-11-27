@@ -10,6 +10,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import uvicorn
+
+from easm.api import create_app
+from easm.db import Database
 from easm.input_norm import InvalidDomainError
 from easm.models import SEVERITY_ORDER, Severity
 from easm.registry import CollectorContext
@@ -132,14 +136,61 @@ def _handle_scan_cli(argv: list[str]) -> int:
     return 2
 
 
+def _handle_serve_cli(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="easm-scan.py serve")
+    parser.add_argument("--host", default="0.0.0.0", help="Bind host")
+    parser.add_argument("--port", type=int, default=8080, help="Bind port")
+    parser.add_argument("--db", type=Path, default=Path("easm.db"), help="SQLite DB path")
+    parser.add_argument("--rate-limit", type=int, default=30, help="Requests/min per API key")
+    args = parser.parse_args(argv)
+
+    app = create_app(db_path=args.db, rate_limit_per_min=args.rate_limit)
+    uvicorn.run(app, host=args.host, port=args.port, log_level="info")
+    return 0
+
+
+def _handle_keys_cli(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="easm-scan.py keys")
+    parser.add_argument("--db", type=Path, default=Path("easm.db"), help="SQLite DB path")
+    sub = parser.add_subparsers(dest="action", required=True)
+
+    create_p = sub.add_parser("create", help="Create a new API key (plaintext shown once)")
+    create_p.add_argument("--name", required=True, help="Human-readable label for the key")
+
+    sub.add_parser("list", help="List API keys")
+
+    revoke_p = sub.add_parser("revoke", help="Revoke an API key by ID")
+    revoke_p.add_argument("key_id", help="Key ID to revoke (e.g. key_abc123)")
+
+    args = parser.parse_args(argv)
+    db = Database(args.db)
+
+    if args.action == "create":
+        key_id, raw_key = db.create_api_key(args.name)
+        print(json.dumps({"id": key_id, "name": args.name, "api_key": raw_key}, indent=2))
+        print("[WARN] Save this API key now; it will never be shown again.", file=sys.stderr)
+        return 0
+
+    if args.action == "list":
+        print(json.dumps(db.list_api_keys(), indent=2))
+        return 0
+
+    if args.action == "revoke":
+        if db.revoke_api_key(args.key_id):
+            print(json.dumps({"id": args.key_id, "revoked": True}, indent=2))
+            return 0
+        print(f"[ERROR] Key not found or already revoked: {args.key_id}", file=sys.stderr)
+        return 2
+
+    return 2
+
+
 def main() -> int:
     argv = sys.argv[1:]
     if argv and argv[0] == "serve":
-        print("[INFO] HTTP API server will be wired in Phase 4.", file=sys.stderr)
-        return 0
+        return _handle_serve_cli(argv[1:])
     if argv and argv[0] == "keys":
-        print("[INFO] API key management will be wired in Phase 4.", file=sys.stderr)
-        return 0
+        return _handle_keys_cli(argv[1:])
     return _handle_scan_cli(argv)
 
 
