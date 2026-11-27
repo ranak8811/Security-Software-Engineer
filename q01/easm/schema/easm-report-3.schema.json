@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EASM Report v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "domain",
+    "run_metadata",
+    "check_statuses",
+    "findings"
+  ],
+  "properties": {
+    "schema": { "const": "easm-report/3" },
+    "domain": { "type": "string", "minLength": 1 },
+    "run_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["collected_at", "duration_ms"],
+      "properties": {
+        "collected_at": { "type": "string", "minLength": 1 },
+        "duration_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "check_statuses": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status"],
+        "properties": {
+          "status": { "enum": ["ok", "failed"] },
+          "error": { "type": "string" }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "severity",
+          "confidence",
+          "evidence",
+          "remediation",
+          "check"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^EF-[A-Z0-9]+$" },
+          "title": { "type": "string", "minLength": 1 },
+          "severity": { "enum": ["critical", "high", "medium", "low", "info"] },
+          "confidence": { "enum": ["High", "Med", "Low"] },
+          "evidence": { "type": ["object", "string"] },
+          "remediation": { "type": "string", "minLength": 1 },
+          "check": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
