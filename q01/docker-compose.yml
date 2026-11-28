@@ -1,0 +1,12 @@
+services:
+  easm-api:
+    build: .
+    container_name: easm-scanner-api
+    ports:
+      - "8080:8080"
+    volumes:
+      - easm_data:/data
+    restart: unless-stopped
+
+volumes:
+  easm_data:

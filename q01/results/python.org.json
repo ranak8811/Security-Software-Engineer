@@ -1,0 +1,101 @@
+{
+  "schema": "easm-report/3",
+  "domain": "python.org",
+  "run_metadata": {
+    "collected_at": "2026-11-28T07:52:32Z",
+    "duration_ms": 8746
+  },
+  "check_statuses": {
+    "dns": {
+      "status": "ok"
+    },
+    "email": {
+      "status": "failed",
+      "error": "timeout: failed to query TXT for python.org"
+    },
+    "http_headers": {
+      "status": "ok"
+    },
+    "tls": {
+      "status": "ok"
+    }
+  },
+  "findings": [
+    {
+      "id": "EF-E1047A2F59",
+      "title": "Missing Content-Security-Policy (CSP) header",
+      "severity": "medium",
+      "confidence": "High",
+      "evidence": {
+        "csp": null
+      },
+      "remediation": "Define a restrictive Content-Security-Policy to mitigate XSS.",
+      "check": "http_headers"
+    },
+    {
+      "id": "EF-03EFEE3156",
+      "title": "Missing DNS CAA record",
+      "severity": "low",
+      "confidence": "High",
+      "evidence": {
+        "caa_records": []
+      },
+      "remediation": "Publish a CAA record listing which CAs can issue certificates for this domain.",
+      "check": "dns"
+    },
+    {
+      "id": "EF-3C5FF4A1E1",
+      "title": "Missing or weak X-Content-Type-Options header",
+      "severity": "low",
+      "confidence": "High",
+      "evidence": {
+        "x-content-type-options": null
+      },
+      "remediation": "Set 'X-Content-Type-Options: nosniff'.",
+      "check": "http_headers"
+    },
+    {
+      "id": "EF-828B04E0F3",
+      "title": "External DNS infrastructure and linked assets discovered",
+      "severity": "info",
+      "confidence": "High",
+      "evidence": {
+        "a": [
+          "151.101.0.223",
+          "151.101.128.223",
+          "151.101.192.223",
+          "151.101.64.223"
+        ],
+        "aaaa": [
+          "2a04:4e42:200::223",
+          "2a04:4e42:400::223",
+          "2a04:4e42:600::223",
+          "2a04:4e42::223"
+        ],
+        "ns": [
+          "ns-1134.awsdns-13.org.",
+          "ns-2046.awsdns-63.co.uk.",
+          "ns-484.awsdns-60.com.",
+          "ns-981.awsdns-58.net."
+        ],
+        "mx": [
+          "50 mail.python.org."
+        ],
+        "cname": []
+      },
+      "remediation": "Review linked DNS, mail, and hosting services periodically.",
+      "check": "dns"
+    },
+    {
+      "id": "EF-D892F88282",
+      "title": "Missing Referrer-Policy header",
+      "severity": "info",
+      "confidence": "High",
+      "evidence": {
+        "referrer-policy": null
+      },
+      "remediation": "Set 'Referrer-Policy: strict-origin-when-cross-origin' or stricter.",
+      "check": "http_headers"
+    }
+  ]
+}

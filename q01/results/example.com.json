@@ -1,0 +1,118 @@
+{
+  "schema": "easm-report/3",
+  "domain": "example.com",
+  "run_metadata": {
+    "collected_at": "2026-11-28T07:52:32Z",
+    "duration_ms": 512
+  },
+  "check_statuses": {
+    "dns": {
+      "status": "ok"
+    },
+    "email": {
+      "status": "ok"
+    },
+    "http_headers": {
+      "status": "ok"
+    },
+    "tls": {
+      "status": "ok"
+    }
+  },
+  "findings": [
+    {
+      "id": "EF-99B1B9AAAB",
+      "title": "Missing Content-Security-Policy (CSP) header",
+      "severity": "medium",
+      "confidence": "High",
+      "evidence": {
+        "csp": null
+      },
+      "remediation": "Define a restrictive Content-Security-Policy to mitigate XSS.",
+      "check": "http_headers"
+    },
+    {
+      "id": "EF-D05D9115BA",
+      "title": "Missing Strict-Transport-Security (HSTS) header",
+      "severity": "medium",
+      "confidence": "High",
+      "evidence": {
+        "final_url": "https://example.com/",
+        "hsts": null
+      },
+      "remediation": "Set 'Strict-Transport-Security: max-age=31536000; includeSubDomains'.",
+      "check": "http_headers"
+    },
+    {
+      "id": "EF-19A3B4C2D9",
+      "title": "Missing DNS CAA record",
+      "severity": "low",
+      "confidence": "High",
+      "evidence": {
+        "caa_records": []
+      },
+      "remediation": "Publish a CAA record listing which CAs can issue certificates for this domain.",
+      "check": "dns"
+    },
+    {
+      "id": "EF-0007CBDF36",
+      "title": "Missing or weak X-Content-Type-Options header",
+      "severity": "low",
+      "confidence": "High",
+      "evidence": {
+        "x-content-type-options": null
+      },
+      "remediation": "Set 'X-Content-Type-Options: nosniff'.",
+      "check": "http_headers"
+    },
+    {
+      "id": "EF-2B9FFFC7C5",
+      "title": "Missing clickjacking protection (X-Frame-Options or CSP frame-ancestors)",
+      "severity": "low",
+      "confidence": "High",
+      "evidence": {
+        "x-frame-options": null,
+        "csp_frame_ancestors": false
+      },
+      "remediation": "Set 'X-Frame-Options: DENY' or CSP 'frame-ancestors'.",
+      "check": "http_headers"
+    },
+    {
+      "id": "EF-AB9DF3C9BD",
+      "title": "External DNS infrastructure and linked assets discovered",
+      "severity": "info",
+      "confidence": "High",
+      "evidence": {
+        "a": [
+          "104.20.23.154",
+          "172.66.147.243"
+        ],
+        "aaaa": [
+          "2606:4700:10::6814:179a",
+          "2606:4700:10::ac42:93f3"
+        ],
+        "ns": [
+          "elliott.ns.cloudflare.com.",
+          "hera.ns.cloudflare.com."
+        ],
+        "mx": [
+          "0 ."
+        ],
+        "cname": []
+      },
+      "remediation": "Review linked DNS, mail, and hosting services periodically.",
+      "check": "dns"
+    },
+    {
+      "id": "EF-026A6893C4",
+      "title": "Missing Referrer-Policy header",
+      "severity": "info",
+      "confidence": "High",
+      "evidence": {
+        "referrer-policy": null
+      },
+      "remediation": "Set 'Referrer-Policy: strict-origin-when-cross-origin' or stricter.",
+      "check": "http_headers"
+    }
+  ]
+}

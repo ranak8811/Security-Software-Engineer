@@ -1,0 +1,74 @@
+{
+  "domain": "vuln.example.com",
+  "collected_at": "2026-11-27T12:00:00Z",
+  "observations": [
+    {
+      "check_name": "dns",
+      "domain": "vuln.example.com",
+      "collected_at": "2026-11-27T12:00:00Z",
+      "status": "ok",
+      "data": {
+        "records": {
+          "A": ["93.184.216.34"],
+          "AAAA": [],
+          "NS": ["ns1.example.com."],
+          "MX": ["10 mail.example.com."],
+          "TXT": ["api_key=supersecret123", "internal=10.0.0.5"],
+          "CNAME": ["old.herokuapp.com."],
+          "CAA": []
+        },
+        "query_errors": {},
+        "dangling_cnames": ["old.herokuapp.com"]
+      },
+      "error": null
+    },
+    {
+      "check_name": "email",
+      "domain": "vuln.example.com",
+      "collected_at": "2026-11-27T12:00:00Z",
+      "status": "ok",
+      "data": {
+        "spf_records": ["v=spf1 +all"],
+        "dmarc_records": ["v=DMARC1; p=none;"],
+        "dkim_selectors_found": {}
+      },
+      "error": null
+    },
+    {
+      "check_name": "http_headers",
+      "domain": "vuln.example.com",
+      "collected_at": "2026-11-27T12:00:00Z",
+      "status": "ok",
+      "data": {
+        "final_url": "https://vuln.example.com/",
+        "final_scheme": "https",
+        "status_code": 200,
+        "redirect_chain": [],
+        "headers": {
+          "server": "Apache/2.4.49 (Ubuntu)",
+          "x-powered-by": "PHP/7.4.3"
+        }
+      },
+      "error": null
+    },
+    {
+      "check_name": "tls",
+      "domain": "vuln.example.com",
+      "collected_at": "2026-11-27T12:00:00Z",
+      "status": "ok",
+      "data": {
+        "connected_ip": "93.184.216.34",
+        "tls_version": "TLSv1.1",
+        "cipher": "AES128-SHA",
+        "subject": "CN=vuln.example.com",
+        "issuer": "CN=Test CA",
+        "not_before": "2025-01-01T00:00:00Z",
+        "not_after": "2026-11-20T00:00:00Z",
+        "key_type": "RSA",
+        "key_size": 1024,
+        "signature_algorithm": "sha1"
+      },
+      "error": null
+    }
+  ]
+}

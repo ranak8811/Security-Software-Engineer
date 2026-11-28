@@ -1,0 +1,65 @@
+{
+  "schema": "easm-report/3",
+  "domain": "iana.org",
+  "run_metadata": {
+    "collected_at": "2026-11-28T07:52:32Z",
+    "duration_ms": 9024
+  },
+  "check_statuses": {
+    "dns": {
+      "status": "ok"
+    },
+    "email": {
+      "status": "failed",
+      "error": "timeout: failed to query TXT for iana.org"
+    },
+    "http_headers": {
+      "status": "ok"
+    },
+    "tls": {
+      "status": "ok"
+    }
+  },
+  "findings": [
+    {
+      "id": "EF-0985534361",
+      "title": "Missing or weak X-Content-Type-Options header",
+      "severity": "low",
+      "confidence": "High",
+      "evidence": {
+        "x-content-type-options": "nosniff, nosniff"
+      },
+      "remediation": "Set 'X-Content-Type-Options: nosniff'.",
+      "check": "http_headers"
+    },
+    {
+      "id": "EF-3563BE72E5",
+      "title": "External DNS infrastructure and linked assets discovered",
+      "severity": "info",
+      "confidence": "High",
+      "evidence": {
+        "a": [
+          "192.0.43.8"
+        ],
+        "aaaa": [
+          "2001:500:88:200::8"
+        ],
+        "ns": [
+          "a.iana-servers.net.",
+          "b.iana-servers.net.",
+          "c.iana-servers.net.",
+          "ns.icann.org."
+        ],
+        "mx": [
+          "10 pechora1.icann.org.",
+          "10 pechora6.icann.org.",
+          "10 pechora7.icann.org.",
+          "10 pechora8.icann.org."
+        ],
+        "cname": []
+      },
+      "remediation": "Review linked DNS, mail, and hosting services periodically.",
+      "check": "dns"
+    }
+  ]
+}
