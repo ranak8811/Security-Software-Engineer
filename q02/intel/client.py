@@ -101,7 +101,7 @@ class MalwareBazaarClient:
             )
 
         # Request params saved in raw landing zone (never includes Auth-Key)
-        form_data = {"query": "get_cve", "cve": cve_id, "limit": str(limit)}
+        form_data = {"query": "get_taginfo", "tag": cve_id, "limit": str(limit)}
         headers = {
             "Auth-Key": self._api_token,
             "User-Agent": USER_AGENT,

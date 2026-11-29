@@ -1,0 +1,11 @@
+services:
+  mb-cve-sync:
+    build: .
+    container_name: mb-cve-watchlist-sync
+    environment:
+      - MBX_INTEL_TOKEN=${MBX_INTEL_TOKEN:-}
+    volumes:
+      - intel_data:/data
+
+volumes:
+  intel_data:

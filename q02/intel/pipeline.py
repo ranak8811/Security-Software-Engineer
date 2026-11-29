@@ -64,7 +64,7 @@ def validate_batch(batch: RawBatch) -> ValidationResult:
     q_status = str(payload.get("query_status", ""))
     data_list = payload.get("data")
 
-    if q_status == "no_results" or data_list is None:
+    if q_status in {"no_results", "tag_not_found"} or data_list is None:
         return ValidationResult(
             cve_id=batch.cve_id,
             fetched_count=0,
