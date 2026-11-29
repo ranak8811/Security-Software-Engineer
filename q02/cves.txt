@@ -1,0 +1,3 @@
+# Watchlist of CVEs to track via MalwareBazaar metadata API
+CVE-2017-11882
+CVE-2021-44228
